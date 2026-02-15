@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Saya</title>
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        /* Container utama */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* Kartu profil */
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        /* Animasi */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Foto profil */
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .profile-img span {
+            font-size: 60px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Nama dan bio */
+        h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .bio {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        /* Info section */
+        .info {
+            text-align: left;
+            margin: 30px 0;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .info-item:hover {
+            transform: translateX(10px);
+            background: #e9ecef;
+        }
+        
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .info-text {
+            flex: 1;
+        }
+        
+        .info-text h3 {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .info-text p {
+            font-size: 18px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        /* Tombol sosial media */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #333;
+            font-size: 24px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .social-btn:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Tombol aksi */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            color: white;
+            text-align: center;
+        }
+        
+        footer p {
+            font-size: 14px;
+        }
+        
+        footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .profile-card {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .info-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .info-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            
+            .social-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-card">
+            <!-- Foto Profil dengan Inisial -->
+            <div class="profile-img">
+                <span>SD</span> <!-- Ganti dengan inisial Anda -->
+            </div>
+            
+            <!-- Nama dan Bio -->
+            <h1>Sandi</h1> <!-- Ganti dengan nama Anda -->
+            <p class="bio">Web Developer & Technology Enthusiast</p> <!-- Ganti bio sesuai keinginan -->
+            
+            <!-- Informasi Pribadi -->
+            <div class="info">
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-text">
+                        <h3>Lokasi</h3>
+                        <p>Jakarta, Indonesia</p> <!-- Ganti dengan kota Anda -->
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">💼</div>
+                    <div class="info-text">
+                        <h3>Pekerjaan</h3>
+                        <p>Freelance Developer</p> <!-- Ganti sesuai pekerjaan -->
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">🎓</div>
+                    <div class="info-text">
+                        <h3>Pendidikan</h3>
+                        <p>Informatika - Universitas Indonesia</p> <!-- Ganti sesuai pendidikan -->
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">⭐</div>
+                    <div class="info-text">
+                        <h3>Minat</h3>
+                        <p>Web Development, Cloud Computing, AI</p> <!-- Ganti minat Anda -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tombol Aksi -->
+            <div class="action-buttons">
+                <a href="#" class="btn btn-primary" onclick="alert('Terima kasih sudah mengunjungi!')">Hubungi Saya</a>
+                <a href="#" class="btn btn-secondary" onclick="alert('Download CV (Coming Soon!)')">Download CV</a>
+            </div>
+            
+            <!-- Link Sosial Media -->
+            <div class="social-links">
+                <a href="#" class="social-btn" target="_blank" title="GitHub">📘</a> <!-- Ganti href dengan link GitHub Anda -->
+                <a href="#" class="social-btn" target="_blank" title="LinkedIn">🔗</a> <!-- Ganti href dengan link LinkedIn Anda -->
+                <a href="#" class="social-btn" target="_blank" title="Twitter">🐦</a> <!-- Ganti href dengan link Twitter Anda -->
+                <a href="#" class="social-btn" target="_blank" title="Instagram">📷</a> <!-- Ganti href dengan link Instagram Anda -->
+                <a href="#" class="social-btn" target="_blank" title="Email">✉️</a> <!-- Ganti href dengan alamat email -->
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 Sandi. All rights reserved. | Hosted on <a href="https://pages.github.com/" target="_blank">GitHub Pages</a></p>
+        </footer>
+    </div>
+</body>
+</html>
